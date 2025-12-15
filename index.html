@@ -1,0 +1,619 @@
+<!doctype html>
+<html lang="fr" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fournisseurs.eco - L'Indice de Résilience et d'Approvisionnement Industriel</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+    
+    .industrial-gradient {
+      background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 50%, #06b6d4 100%);
+    }
+    
+    .data-flow-bg {
+      background: 
+        linear-gradient(135deg, #0f172a 0%, #1e293b 100%),
+        repeating-linear-gradient(
+          90deg,
+          transparent,
+          transparent 50px,
+          rgba(59, 130, 246, 0.1) 50px,
+          rgba(59, 130, 246, 0.1) 51px
+        );
+    }
+    
+    .tech-card {
+      backdrop-filter: blur(10px);
+      background: rgba(255, 255, 255, 0.95);
+      border: 2px solid rgba(59, 130, 246, 0.3);
+      transition: all 0.3s ease;
+    }
+    
+    .tech-card:hover {
+      border-color: rgba(59, 130, 246, 0.8);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px rgba(59, 130, 246, 0.2);
+    }
+    
+    .certification-badge {
+      display: inline-block;
+      padding: 8px 16px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      color: white;
+      font-weight: bold;
+      font-size: 12px;
+      animation: glow 2s ease-in-out infinite;
+    }
+    
+    @keyframes glow {
+      0%, 100% { box-shadow: 0 0 10px rgba(16, 185, 129, 0.5); }
+      50% { box-shadow: 0 0 20px rgba(16, 185, 129, 0.8); }
+    }
+    
+    @keyframes dataFlow {
+      0% { transform: translateX(-100%); opacity: 0; }
+      50% { opacity: 1; }
+      100% { transform: translateX(100%); opacity: 0; }
+    }
+    
+    .data-stream {
+      position: absolute;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #3b82f6, transparent);
+      animation: dataFlow 3s ease-in-out infinite;
+    }
+    
+    .factory-icon {
+      filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.1));
+    }
+    
+    @keyframes pulse-ring {
+      0% { transform: scale(0.8); opacity: 1; }
+      100% { transform: scale(1.2); opacity: 0; }
+    }
+    
+    .pulse-ring {
+      animation: pulse-ring 2s ease-out infinite;
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full">
+  <div id="app" class="w-full h-full overflow-auto">
+   <div class="min-h-full"><!-- Hero Section with Industrial Gradient -->
+    <div class="industrial-gradient">
+     <div class="container mx-auto px-6 py-16">
+      <div class="text-center mb-16"><!-- Animated Tech Icon -->
+       <div class="inline-block mb-8 relative">
+        <svg width="100" height="100" viewbox="0 0 100 100" class="factory-icon"><!-- Factory Building --> <rect x="20" y="40" width="60" height="45" fill="white" opacity="0.9" rx="4" /> <rect x="30" y="50" width="15" height="12" fill="#3b82f6" opacity="0.7" /> <rect x="55" y="50" width="15" height="12" fill="#3b82f6" opacity="0.7" /> <rect x="30" y="68" width="15" height="12" fill="#3b82f6" opacity="0.7" /> <rect x="55" y="68" width="15" height="12" fill="#3b82f6" opacity="0.7" /> <!-- Smokestacks --> <rect x="25" y="20" width="8" height="20" fill="white" opacity="0.8" /> <rect x="45" y="15" width="8" height="25" fill="white" opacity="0.8" /> <rect x="65" y="25" width="8" height="15" fill="white" opacity="0.8" /> <!-- Green Smoke (eco-friendly) --> <circle cx="29" cy="18" r="4" fill="#10b981" opacity="0.6">
+          <animate attributename="cy" values="18;10;18" dur="3s" repeatcount="indefinite" />
+          <animate attributename="opacity" values="0.6;0.2;0.6" dur="3s" repeatcount="indefinite" />
+         </circle> <circle cx="49" cy="13" r="4" fill="#10b981" opacity="0.6">
+          <animate attributename="cy" values="13;5;13" dur="2.5s" repeatcount="indefinite" />
+          <animate attributename="opacity" values="0.6;0.2;0.6" dur="2.5s" repeatcount="indefinite" />
+         </circle> <!-- Data connection points --> <circle cx="50" cy="62" r="3" fill="#3b82f6">
+          <animate attributename="r" values="3;5;3" dur="2s" repeatcount="indefinite" />
+         </circle> <!-- Pulsing rings --> <circle cx="50" cy="62" r="3" fill="none" stroke="#3b82f6" stroke-width="2" class="pulse-ring" />
+        </svg>
+       </div>
+       <h1 id="main-title" class="text-6xl font-bold text-white mb-4">fournisseurs.eco</h1>
+       <p id="subtitle" class="text-2xl text-white opacity-90 mb-4">Bientôt disponible</p>
+       <p id="tagline" class="text-xl text-white opacity-80 max-w-3xl mx-auto font-semibold">L'Indice de Résilience et d'Approvisionnement Industriel</p>
+      </div><!-- Certification Badges -->
+      <div class="flex flex-wrap justify-center gap-4 mb-16"><span class="certification-badge">✓ ISO Certifié</span> <span class="certification-badge">✓ Bio</span> <span class="certification-badge">✓ ESS</span> <span class="certification-badge">✓ Made in EU</span> <span class="certification-badge">✓ Traçabilité Totale</span>
+      </div><!-- Value Proposition -->
+      <div class="max-w-5xl mx-auto mb-12">
+       <div class="tech-card rounded-2xl p-8">
+        <h2 class="text-3xl font-bold text-center mb-6 text-gray-800">L'Index de la Souveraineté Industrielle et Artisanale</h2>
+        <p class="text-xl text-gray-700 leading-relaxed text-center mb-4"><strong>Nous rendons visible l'invisible.</strong></p>
+        <p class="text-lg text-gray-700 leading-relaxed text-center">La première base de données dynamique qui <strong>qualifie, certifie et connecte</strong> les fournisseurs européens vertueux aux marchés qui les cherchent.</p>
+       </div>
+      </div>
+     </div>
+    </div><!-- The Problem Section -->
+    <div class="bg-white py-16">
+     <div class="container mx-auto px-6">
+      <div class="max-w-5xl mx-auto">
+       <div class="bg-gradient-to-r from-red-50 to-orange-50 rounded-2xl p-10 border-2 border-red-200">
+        <h2 class="text-4xl font-bold text-center mb-8 text-gray-800">❌ Le Problème : Le Chaos Informationnel</h2>
+        <div class="space-y-6 mb-8">
+         <p class="text-lg text-gray-700 leading-relaxed">L'Europe regorge de fournisseurs d'excellence : <strong>PME industrielles, structures de l'Économie Sociale et Solidaire (ESS), artisans d'art, agriculteurs régénératifs</strong>. Mais ce tissu économique est <strong>opaque et inaccessible</strong>.</p>
+         <p class="text-lg text-gray-700 leading-relaxed">Pour un donneur d'ordre (Grand Groupe, Ville, PME), trouver un fournisseur fiable capable de prouver son engagement RSE et sa solidité financière en temps réel est un <strong>cauchemar administratif</strong>. On navigue à vue entre certificats PDF périmés, déclarations marketing non vérifiées et annuaires obsolètes.</p>
+        </div>
+        <div class="bg-white rounded-xl p-6 text-center">
+         <p class="text-2xl font-bold text-red-600 mb-2">Résultat :</p>
+         <p class="text-xl text-gray-800">Les petits restent invisibles. <span class="text-red-600 font-bold">Les géants capturent tout.</span></p>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div><!-- The Great Separation -->
+    <div class="bg-gradient-to-b from-gray-900 to-gray-800 py-16">
+     <div class="container mx-auto px-6">
+      <div class="max-w-6xl mx-auto">
+       <h2 class="text-4xl font-bold text-center mb-4 text-white">🧱 La "Grande Séparation"</h2>
+       <p class="text-center text-gray-300 mb-12 text-lg">L'Union Européenne souffre de fragmentation profonde qui freine son développement</p>
+       <div class="grid md:grid-cols-3 gap-8 mb-12">
+        <div class="bg-gray-800 border-2 border-red-500 rounded-xl p-6">
+         <div class="text-4xl mb-4 text-center">
+          🏢⚡🏭
+         </div>
+         <h3 class="text-xl font-bold text-white mb-3 text-center">Le Mur Petit ↔ Gros</h3>
+         <p class="text-gray-300 text-sm leading-relaxed">Le fournisseur local (TPE, Artisan) est <strong class="text-red-400">invisible</strong> aux yeux des grands donneurs d'ordre. Il est condamné à la sous-traitance de seconde zone.</p>
+        </div>
+        <div class="bg-gray-800 border-2 border-orange-500 rounded-xl p-6">
+         <div class="text-4xl mb-4 text-center">
+          🗺️⚡🌍
+         </div>
+         <h3 class="text-xl font-bold text-white mb-3 text-center">Le Mur Géographique</h3>
+         <p class="text-gray-300 text-sm leading-relaxed">Un industriel alsacien achète en Asie car il <strong class="text-orange-400">ignore</strong> qu'un fournisseur breton peut produire la même chose. Les GAFAM favorisent le prix bas globalisé au détriment du coût réel (carbone + social).</p>
+        </div>
+        <div class="bg-gray-800 border-2 border-yellow-500 rounded-xl p-6">
+         <div class="text-4xl mb-4 text-center">
+          👤⚡🏭
+         </div>
+         <h3 class="text-xl font-bold text-white mb-3 text-center">Le Mur Humain</h3>
+         <p class="text-gray-300 text-sm leading-relaxed">Le citoyen ne sait plus <strong class="text-yellow-400">qui fabrique</strong> ce qu'il consomme. Cette déconnexion crée une société hors-sol où l'on veut consommer sans comprendre l'acte de produire.</p>
+        </div>
+       </div>
+       <div class="bg-red-900 bg-opacity-50 border-2 border-red-600 rounded-xl p-6">
+        <h4 class="text-xl font-bold text-white mb-3 text-center">⚠️ Les outils actuels sont prédateurs</h4>
+        <p class="text-gray-200 text-center leading-relaxed">Ils demandent aux fournisseurs de <strong>payer pour être visibles</strong> (modèle publicitaire), favorisant ceux avec les gros budgets marketing, pas ceux avec les meilleurs produits.</p>
+       </div>
+      </div>
+     </div>
+    </div><!-- Data Flow Visualization -->
+    <div class="data-flow-bg py-16 relative overflow-hidden"><!-- Animated data streams -->
+     <div class="data-stream" style="top: 20%; width: 40%; animation-delay: 0s;"></div>
+     <div class="data-stream" style="top: 50%; width: 60%; animation-delay: 1s;"></div>
+     <div class="data-stream" style="top: 80%; width: 50%; animation-delay: 2s;"></div>
+     <div class="container mx-auto px-6 relative z-10">
+      <h2 class="text-4xl font-bold text-center mb-12 text-white">Comment ça fonctionne ?</h2>
+      <div class="max-w-6xl mx-auto mb-12">
+       <h3 class="text-2xl font-bold text-center mb-8 text-white">Le Profil Fournisseur Dynamique</h3>
+       <svg viewbox="0 0 800 300" class="w-full"><!-- Factory/Supplier --> <g>
+         <rect x="50" y="100" width="120" height="100" rx="8" fill="#3b82f6" opacity="0.9" />
+         <text x="110" y="140" text-anchor="middle" fill="white" font-size="14" font-weight="bold">
+          🏭 Fournisseur
+         </text>
+         <text x="110" y="160" text-anchor="middle" fill="white" font-size="11">
+          Capacité prouvée
+         </text>
+         <text x="110" y="175" text-anchor="middle" fill="white" font-size="11">
+          Certifications
+         </text>
+        </g> <!-- Data Flow Arrow --> <path d="M170 150 L300 150" stroke="#10b981" stroke-width="4" fill="none" stroke-dasharray="8 4">
+         <animate attributename="stroke-dashoffset" from="0" to="-12" dur="1s" repeatcount="indefinite" />
+        </path> <text x="235" y="135" text-anchor="middle" fill="#10b981" font-size="12" font-weight="bold">
+         Données temps réel
+        </text> <!-- Platform Hub --> <g>
+         <circle cx="400" cy="150" r="50" fill="#10b981" opacity="0.9" />
+         <text x="400" y="145" text-anchor="middle" fill="white" font-size="16" font-weight="bold">
+          Fournisseurs
+         </text>
+         <text x="400" y="162" text-anchor="middle" fill="white" font-size="12">
+          .eco
+         </text> <!-- Pulsing ring effect -->
+         <circle cx="400" cy="150" r="50" fill="none" stroke="#10b981" stroke-width="2" opacity="0.5">
+          <animate attributename="r" values="50;70;50" dur="2s" repeatcount="indefinite" />
+          <animate attributename="opacity" values="0.5;0;0.5" dur="2s" repeatcount="indefinite" />
+         </circle>
+        </g> <!-- Data Flow Arrow to Buyers --> <path d="M450 150 L580 150" stroke="#3b82f6" stroke-width="4" fill="none" stroke-dasharray="8 4">
+         <animate attributename="stroke-dashoffset" from="0" to="-12" dur="1s" repeatcount="indefinite" />
+        </path> <text x="515" y="135" text-anchor="middle" fill="#3b82f6" font-size="12" font-weight="bold">
+         Matching intelligent
+        </text> <!-- Buyers (Municipality/Company) --> <g>
+         <rect x="580" y="100" width="120" height="100" rx="8" fill="#8b5cf6" opacity="0.9" />
+         <text x="640" y="140" text-anchor="middle" fill="white" font-size="14" font-weight="bold">
+          🏛️ Acheteurs
+         </text>
+         <text x="640" y="160" text-anchor="middle" fill="white" font-size="11">
+          Marchés publics
+         </text>
+         <text x="640" y="175" text-anchor="middle" fill="white" font-size="11">
+          + Industriels
+         </text>
+        </g> <!-- Bottom labels --> <text x="110" y="230" text-anchor="middle" fill="white" font-size="13" opacity="0.8">
+         Capacités + Certifs
+        </text> <text x="400" y="230" text-anchor="middle" fill="white" font-size="13" opacity="0.8">
+         Cartographie en temps réel
+        </text> <text x="640" y="230" text-anchor="middle" fill="white" font-size="13" opacity="0.8">
+         Sourcing sécurisé
+        </text>
+       </svg>
+      </div><!-- Technology Subtitle -->
+      <div class="max-w-4xl mx-auto mb-8">
+       <div class="bg-white bg-opacity-10 backdrop-blur-lg rounded-xl p-6 border border-white border-opacity-30">
+        <p class="text-lg text-white text-center font-semibold">Technologie de rupture : <span class="text-green-300">Preuve de Donnée en Temps Réel</span> propulsée par l'API Impactdata.fr</p>
+       </div>
+      </div>
+     </div>
+    </div><!-- Three Technology Pillars -->
+    <div class="bg-gray-50 py-16">
+     <div class="container mx-auto px-6">
+      <h2 class="text-4xl font-bold text-center mb-4 text-gray-800">Les 3 Piliers Technologiques</h2>
+      <p class="text-center text-gray-600 mb-12 max-w-3xl mx-auto">Notre solution repose sur une technologie de rupture qui inverse la charge de la preuve</p>
+      <div class="grid md:grid-cols-3 gap-8 max-w-7xl mx-auto mb-16">
+       <div class="tech-card rounded-xl p-8">
+        <div class="text-5xl mb-4 text-center">
+         🔄
+        </div>
+        <h3 class="text-xl font-semibold text-gray-800 mb-4 text-center">1. Agrégation Automatisée des Preuves</h3>
+        <p class="text-gray-700 text-sm leading-relaxed mb-4"><strong>Zero-Declarative</strong> : Au lieu de demander au fournisseur de déclarer qu'il est vertueux, notre système va chercher la preuve à la source.</p>
+        <div class="bg-blue-50 rounded-lg p-4 mb-4">
+         <p class="text-sm text-gray-700">Via <strong>Impactdata.fr</strong>, nous nous connectons aux bases de données d'État et certificateurs privés : Kbis, URSSAF, labels (Bio, RGE, EPV, ISO 26000, ESUS), données financières.</p>
+        </div>
+        <div class="bg-green-50 rounded-lg p-4">
+         <p class="text-sm font-semibold text-green-800">✓ "Score de Confiance" infalsifiable</p>
+         <p class="text-xs text-gray-600 mt-1">Si un label expire, le profil se met à jour instantanément</p>
+        </div>
+       </div>
+       <div class="tech-card rounded-xl p-8">
+        <div class="text-5xl mb-4 text-center">
+         👁️
+        </div>
+        <h3 class="text-xl font-semibold text-gray-800 mb-4 text-center">2. Visibilité Qualifiée</h3>
+        <p class="text-gray-700 text-sm leading-relaxed mb-4">Être sur Fournisseurs.eco = être visible là où les décisions d'achat se prennent.</p>
+        <div class="bg-purple-50 rounded-lg p-4 mb-4">
+         <p class="text-sm text-gray-700"><strong>Connexion native avec Achats.eco</strong> : Votre profil est directement injecté dans le moteur de recherche des acheteurs publics et privés.</p>
+        </div>
+        <div class="bg-green-50 rounded-lg p-4">
+         <p class="text-sm font-semibold text-green-800">✓ Anticipation Réglementaire</p>
+         <p class="text-xs text-gray-600 mt-1">Loi Climat &amp; CSRD : vous remontez en tête car vous êtes conforme et vertueux</p>
+        </div>
+       </div>
+       <div class="tech-card rounded-xl p-8">
+        <div class="text-5xl mb-4 text-center">
+         🤝
+        </div>
+        <h3 class="text-xl font-semibold text-gray-800 mb-4 text-center">3. Inclusion Économique</h3>
+        <p class="text-gray-700 text-sm leading-relaxed mb-4"><strong>ESS &amp; TPE</strong> : Nous identifions automatiquement les complémentarités entre fournisseurs.</p>
+        <div class="bg-orange-50 rounded-lg p-4 mb-4">
+         <p class="text-sm text-gray-700">Un artisan menuisier est suggéré comme partenaire à une PME du BTP pour répondre <strong>ensemble</strong> à un gros marché.</p>
+        </div>
+        <div class="bg-green-50 rounded-lg p-4">
+         <p class="text-sm font-semibold text-green-800">✓ Concurrence → Coopération</p>
+         <p class="text-xs text-gray-600 mt-1">Transformez la compétition en collaboration</p>
+        </div>
+       </div>
+      </div><!-- Mission Statement -->
+      <div class="max-w-5xl mx-auto">
+       <div class="bg-gradient-to-r from-blue-600 to-cyan-600 rounded-2xl p-10 text-white">
+        <h3 class="text-3xl font-bold text-center mb-6">🎯 Notre Mission : Sécuriser la Chaîne d'Approvisionnement</h3>
+        <p class="text-lg leading-relaxed mb-6 text-center">En cartographiant et qualifiant le réseau complet des fournisseurs, nous permettons à l'Europe de :</p>
+        <div class="grid md:grid-cols-3 gap-6">
+         <div class="bg-white bg-opacity-20 backdrop-blur-sm rounded-xl p-6">
+          <h4 class="font-bold text-lg mb-2">🏭 Relocaliser</h4>
+          <p class="text-sm opacity-90">Identifier si une pièce importée de Chine peut être fabriquée localement</p>
+         </div>
+         <div class="bg-white bg-opacity-20 backdrop-blur-sm rounded-xl p-6">
+          <h4 class="font-bold text-lg mb-2">💪 Renforcer</h4>
+          <p class="text-sm opacity-90">Détecter les fragilités financières avant la rupture</p>
+         </div>
+         <div class="bg-white bg-opacity-20 backdrop-blur-sm rounded-xl p-6">
+          <h4 class="font-bold text-lg mb-2">✓ Certifier</h4>
+          <p class="text-sm opacity-90">Garantir que les normes sociales et environnementales sont respectées</p>
+         </div>
+        </div>
+        <div class="mt-8 bg-white bg-opacity-30 backdrop-blur-sm rounded-xl p-6 text-center">
+         <p class="text-xl font-bold mb-2">🛡️ Enjeu de Souveraineté Industrielle</p>
+         <p class="text-sm opacity-95">En cas de crise, l'Europe n'est plus dépendante d'importateurs étrangers. <strong>Nous avons cartographié nos forces réelles.</strong></p>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div><!-- The Great Reconnection -->
+    <div class="bg-gradient-to-b from-green-600 to-emerald-700 py-16">
+     <div class="container mx-auto px-6">
+      <div class="max-w-6xl mx-auto">
+       <h2 class="text-4xl font-bold text-center mb-4 text-white">🌐 Notre Vision : La "Grande Reliance"</h2>
+       <p class="text-center text-green-100 mb-4 text-xl">L'Écosystème Unifié</p>
+       <p class="text-center text-white mb-12 text-lg max-w-3xl mx-auto">Nous croyons que <strong>la donnée qualifiée</strong> peut faire tomber ces murs.</p>
+       <div class="grid md:grid-cols-2 gap-8"><!-- Reconnection 1 -->
+        <div class="bg-white bg-opacity-95 rounded-xl p-8 shadow-xl">
+         <div class="text-5xl mb-4 text-center">
+          🏢 ↔️ 🏭
+         </div>
+         <h3 class="text-2xl font-bold text-gray-800 mb-4 text-center">1. Pro ↔ Fournisseur</h3>
+         <p class="text-sm text-gray-600 font-semibold mb-3 text-center">Synergie B2B</p>
+         <p class="text-gray-700 leading-relaxed text-sm">Nous créons un <strong>langage commun</strong> via Impactdata.fr. Le fournisseur parle "Preuve", le donneur d'ordre parle "Besoin". Notre algorithme les marie.</p>
+         <div class="mt-4 bg-green-50 rounded-lg p-3">
+          <p class="text-sm font-semibold text-green-800">✓ Fin du sourcing à l'aveugle</p>
+         </div>
+        </div><!-- Reconnection 2 -->
+        <div class="bg-white bg-opacity-95 rounded-xl p-8 shadow-xl">
+         <div class="text-5xl mb-4 text-center">
+          🏭 ↔️ 🛠️
+         </div>
+         <h3 class="text-2xl font-bold text-gray-800 mb-4 text-center">2. Fournisseur ↔ Artisan</h3>
+         <p class="text-sm text-gray-600 font-semibold mb-3 text-center">Tissu Local</p>
+         <p class="text-gray-700 leading-relaxed text-sm">Nous permettons la <strong>mutualisation</strong>. Un artisan seul est faible. Un réseau d'artisans connectés à des fournisseurs de matières premières locaux devient une force industrielle distribuée.</p>
+         <div class="mt-4 bg-green-50 rounded-lg p-3">
+          <p class="text-sm font-semibold text-green-800">✓ Recréons des filières complètes sur les territoires</p>
+         </div>
+        </div><!-- Reconnection 3 -->
+        <div class="bg-white bg-opacity-95 rounded-xl p-8 shadow-xl">
+         <div class="text-5xl mb-4 text-center">
+          🏭 ↔️ 🎮
+         </div>
+         <h3 class="text-2xl font-bold text-gray-800 mb-4 text-center">3. Producteur ↔ Jeunes</h3>
+         <p class="text-sm text-gray-600 font-semibold mb-3 text-center">Éducation &amp; Culture</p>
+         <p class="text-gray-700 leading-relaxed text-sm">Un jeune jouant sur <strong>Life.Paris</strong> découvre une quête : "Construire une chaise". Le jeu utilise les données réelles de Fournisseurs.eco pour lui montrer que le bois vient d'une forêt durable et que l'artisan est dans son quartier.</p>
+         <div class="mt-4 bg-green-50 rounded-lg p-3">
+          <p class="text-sm font-semibold text-green-800">✓ Rééduquer à l'importance de la chaîne de valeur</p>
+         </div>
+        </div><!-- Reconnection 4 -->
+        <div class="bg-white bg-opacity-95 rounded-xl p-8 shadow-xl">
+         <div class="text-5xl mb-4 text-center">
+          💶 ↔️ 🏛️
+         </div>
+         <h3 class="text-2xl font-bold text-gray-800 mb-4 text-center">4. Économie ↔ Citoyenneté</h3>
+         <p class="text-sm text-gray-600 font-semibold mb-3 text-center">Acte Politique</p>
+         <p class="text-gray-700 leading-relaxed text-sm">En favorisant les fournisseurs <strong>ESS et inclusifs</strong>, chaque acte d'achat devient un acte politique. L'argent circule dans des entreprises qui emploient, forment, insèrent.</p>
+         <div class="mt-4 bg-green-50 rounded-lg p-3">
+          <p class="text-sm font-semibold text-green-800">✓ Recoudre le tissu social par l'économie</p>
+         </div>
+        </div>
+       </div>
+       <div class="mt-12 bg-white bg-opacity-20 backdrop-blur-sm border-2 border-white rounded-xl p-8">
+        <h4 class="text-2xl font-bold text-white mb-4 text-center">🗺️ La Souveraineté par la Donnée</h4>
+        <p class="text-white text-lg leading-relaxed text-center">Notre vision ultime : <strong>l'indépendance stratégique</strong>. Fournisseurs.eco fournit une cartographie précise et à jour de toutes les capacités de production européennes.</p>
+        <p class="text-white text-xl font-bold mt-4 text-center">Nous passons d'une économie de la <span class="text-red-300">dépendance</span> à une économie de la <span class="text-green-300">résilience</span>.</p>
+       </div>
+      </div>
+     </div>
+    </div><!-- Ecosystem Connection -->
+    <div class="industrial-gradient py-16">
+     <div class="container mx-auto px-6">
+      <div class="max-w-5xl mx-auto">
+       <div class="tech-card rounded-2xl p-10">
+        <h2 class="text-3xl font-bold text-center mb-8 text-gray-800">L'Écosystème CircularOS</h2>
+        <div class="grid md:grid-cols-3 gap-8 mb-8">
+         <div class="text-center">
+          <div class="bg-blue-100 rounded-xl p-6 mb-4">
+           <h3 class="text-xl font-bold text-blue-900">Fournisseurs.eco</h3>
+           <p class="text-sm text-blue-700 mt-2">Annuaire dynamique</p>
+          </div>
+          <p class="text-gray-600 text-sm">👉 Vous êtes ici</p>
+         </div>
+         <div class="text-center">
+          <div class="bg-purple-100 rounded-xl p-6 mb-4">
+           <h3 class="text-xl font-bold text-purple-900">Achats.eco</h3>
+           <p class="text-sm text-purple-700 mt-2">Plateforme d'achats</p>
+          </div>
+          <p class="text-gray-600 text-sm">Connexion directe</p>
+         </div>
+         <div class="text-center">
+          <div class="bg-green-100 rounded-xl p-6 mb-4">
+           <h3 class="text-xl font-bold text-green-900">Impactdata.fr</h3>
+           <p class="text-sm text-green-700 mt-2">Certification RSE</p>
+          </div>
+          <p class="text-gray-600 text-sm">Garantie qualité</p>
+         </div>
+        </div>
+        <div class="bg-gradient-to-r from-purple-50 to-blue-50 rounded-xl p-6 text-center">
+         <p class="text-lg font-semibold text-gray-800 mb-4">🎯 Vous êtes <strong>acheteur public ou industriel</strong> ?</p>
+         <p class="text-gray-700 mb-4">Rendez-vous sur <strong>Achats.eco</strong> pour accéder aux marchés publics et trouver vos fournisseurs</p><a href="https://achats.eco" target="_blank" rel="noopener noreferrer" class="inline-block bg-purple-600 hover:bg-purple-700 text-white font-bold py-3 px-8 rounded-lg transition-colors"> → Aller sur Achats.eco </a>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div><!-- Call to Mobilization -->
+    <div class="bg-white py-16">
+     <div class="container mx-auto px-6">
+      <div class="max-w-6xl mx-auto">
+       <div class="bg-gradient-to-r from-orange-500 to-red-600 rounded-2xl p-10 mb-12 text-white">
+        <h2 class="text-4xl font-bold text-center mb-6">📢 Appel à la Mobilisation</h2>
+        <div class="max-w-4xl mx-auto space-y-4">
+         <p class="text-lg leading-relaxed text-center">L'infrastructure est prête. La connexion aux marchés publics (<strong>Achats.eco</strong>) est active. La technologie de preuve (<strong>Impactdata.fr</strong>) est opérationnelle.</p>
+         <p class="text-2xl font-bold text-center mt-6">Il ne manque que vous.</p>
+        </div>
+       </div>
+       <h3 class="text-3xl font-bold text-center mb-12 text-gray-800">Qui doit s'inscrire ?</h3>
+       <div class="grid md:grid-cols-2 gap-8 mb-12"><!-- Suppliers & Industrials -->
+        <div class="tech-card rounded-xl p-8">
+         <div class="text-5xl mb-4 text-center">
+          🏭
+         </div>
+         <h4 class="text-2xl font-semibold text-gray-800 mb-4 text-center">Fournisseurs &amp; Industriels</h4>
+         <p class="text-sm text-gray-600 mb-4 text-center">(PME, ETI)</p>
+         <div class="bg-blue-50 rounded-lg p-4 mb-4">
+          <p class="text-gray-700 text-sm leading-relaxed">Un <strong>"Passeport Digital" unique</strong>, rempli une fois, validé par ImpactData, utilisable partout. Notification auto dès qu'un besoin correspond à vos compétences.</p>
+         </div>
+         <ul class="text-gray-600 text-sm space-y-2">
+          <li>✓ Gagnez en visibilité</li>
+          <li>✓ Accédez aux marchés publics</li>
+          <li>✓ Prouvez vos capacités en temps réel</li>
+          <li>✓ Notification automatique des opportunités</li>
+         </ul>
+        </div><!-- ESS & Inclusion -->
+        <div class="tech-card rounded-xl p-8">
+         <div class="text-5xl mb-4 text-center">
+          🤝
+         </div>
+         <h4 class="text-2xl font-semibold text-gray-800 mb-4 text-center">Acteurs ESS &amp; Inclusion</h4>
+         <p class="text-sm text-gray-600 mb-4 text-center">(ESUS, Handicap, Insertion)</p>
+         <div class="bg-green-50 rounded-lg p-4 mb-4">
+          <p class="text-gray-700 text-sm leading-relaxed">Mise en avant spécifique (Label ESUS, Handicap) vous rendant <strong>prioritaire pour clauses sociales</strong>. Accès à partenariats de grands groupes cherchant objectifs d'achats inclusifs.</p>
+         </div>
+         <ul class="text-gray-600 text-sm space-y-2">
+          <li>✓ Priorité sur clauses sociales</li>
+          <li>✓ Partenariats grands groupes</li>
+          <li>✓ Valorisation de votre impact</li>
+          <li>✓ Visibilité auprès des acheteurs responsables</li>
+         </ul>
+        </div><!-- Artisans & Local Producers -->
+        <div class="tech-card rounded-xl p-8">
+         <div class="text-5xl mb-4 text-center">
+          🛠️
+         </div>
+         <h4 class="text-2xl font-semibold text-gray-800 mb-4 text-center">Artisans &amp; Producteurs Locaux</h4>
+         <p class="text-sm text-gray-600 mb-4 text-center">(TPE, Artisanat, Agriculture)</p>
+         <div class="bg-orange-50 rounded-lg p-4 mb-4">
+          <p class="text-gray-700 text-sm leading-relaxed">Sortez de l'isolement. Accédez commandes groupées. Vendez aux entreprises régionales décarbonant leurs achats. <strong>Visibilité 360°</strong> via Made.Paris, Made.Bzh.</p>
+         </div>
+         <ul class="text-gray-600 text-sm space-y-2">
+          <li>✓ Fin de l'isolement territorial</li>
+          <li>✓ Commandes groupées et mutualisées</li>
+          <li>✓ Connexion écosystème Made.X</li>
+          <li>✓ Répondez en groupement à de gros marchés</li>
+         </ul>
+        </div><!-- Certifiers & Labels -->
+        <div class="tech-card rounded-xl p-8">
+         <div class="text-5xl mb-4 text-center">
+          🏆
+         </div>
+         <h4 class="text-2xl font-semibold text-gray-800 mb-4 text-center">Certificateurs &amp; Labels</h4>
+         <p class="text-sm text-gray-600 mb-4 text-center">(Bio, RGE, EPV, ISO, etc.)</p>
+         <div class="bg-purple-50 rounded-lg p-4 mb-4">
+          <p class="text-gray-700 text-sm leading-relaxed">Connectez votre base à <strong>Impactdata.fr</strong>. Vos certifiés seront automatiquement mis en avant. Donnez valeur numérique à votre label.</p>
+         </div>
+         <ul class="text-gray-600 text-sm space-y-2">
+          <li>✓ Connexion API Impactdata.fr</li>
+          <li>✓ Mise en avant automatique des certifiés</li>
+          <li>✓ Valeur numérique du label</li>
+          <li>✓ Traçabilité temps réel des certifications</li>
+         </ul>
+        </div>
+       </div><!-- CircularOS Integration -->
+       <div class="bg-gradient-to-r from-purple-600 to-indigo-700 rounded-2xl p-10 text-white">
+        <h3 class="text-3xl font-bold text-center mb-6">🔗 Intégration CircularOS</h3>
+        <p class="text-lg leading-relaxed mb-6 text-center">En vous inscrivant, vous intégrez <strong>le système d'exploitation de l'économie régénérative</strong> CircularOS.eu.</p>
+        <div class="grid md:grid-cols-3 gap-6 mb-6">
+         <div class="bg-white bg-opacity-20 backdrop-blur-sm rounded-xl p-4 text-center">
+          <p class="font-bold mb-2">🔒 Données Souveraines</p>
+          <p class="text-sm opacity-90">Protégées, hébergées en Europe</p>
+         </div>
+         <div class="bg-white bg-opacity-20 backdrop-blur-sm rounded-xl p-4 text-center">
+          <p class="font-bold mb-2">🌐 Connexion Native</p>
+          <p class="text-sm opacity-90">Made, Life, Smart, Achats</p>
+         </div>
+         <div class="bg-white bg-opacity-20 backdrop-blur-sm rounded-xl p-4 text-center">
+          <p class="font-bold mb-2">📊 Impact Visualisé</p>
+          <p class="text-sm opacity-90">Tableau de bord temps réel</p>
+         </div>
+        </div>
+        <div class="bg-white bg-opacity-30 backdrop-blur-sm rounded-xl p-6 text-center">
+         <p class="text-xl font-bold mb-3">🎯 Entrez dans l'Index de Confiance</p>
+         <p class="text-lg">Ne laissez pas l'invisibilité décider de votre avenir.</p>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div><!-- Newsletter Section -->
+    <div class="industrial-gradient py-16">
+     <div class="container mx-auto px-6">
+      <div class="max-w-2xl mx-auto">
+       <div class="tech-card rounded-2xl p-8">
+        <h2 id="cta-text" class="text-3xl font-bold text-center mb-6 text-gray-800">Rejoignez l'écosystème de la nouvelle industrie française</h2>
+        <p class="text-center text-gray-600 mb-8">Inscrivez-vous pour être parmi les premiers fournisseurs référencés</p>
+        <div class="rounded-xl overflow-hidden shadow-xl"><iframe data-tally-src="https://tally.so/embed/ob6ByN?alignLeft=1&amp;hideTitle=1&amp;transparentBackground=1&amp;dynamicHeight=1" loading="lazy" width="100%" height="300" frameborder="0" marginheight="0" marginwidth="0" title="Newsletter fournisseurs.eco" style="border: none;"> </iframe>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div><!-- Footer -->
+    <div class="bg-gray-900 py-8">
+     <div class="container mx-auto px-6">
+      <div class="text-center">
+       <p id="footer-text" class="text-gray-400 text-sm">product by <a href="https://circularos.eu" target="_blank" rel="noopener noreferrer" class="underline hover:text-white transition-colors">CircularOS.eu</a></p>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+  <script>
+    const defaultConfig = {
+      background_gradient_start: "#1e3a8a",
+      background_gradient_middle: "#3b82f6",
+      background_gradient_end: "#06b6d4",
+      card_background: "#ffffff",
+      text_color: "#1f2937",
+      main_title: "fournisseurs.eco",
+      subtitle: "Bientôt disponible",
+      tagline: "L'Indice de Résilience et d'Approvisionnement Industriel",
+      cta_text: "Rejoignez l'écosystème de la nouvelle industrie française",
+      footer_text: "product by CircularOS.eu"
+    };
+
+    async function onConfigChange(config) {
+      const bgGradient = `linear-gradient(135deg, ${config.background_gradient_start || defaultConfig.background_gradient_start} 0%, ${config.background_gradient_middle || defaultConfig.background_gradient_middle} 50%, ${config.background_gradient_end || defaultConfig.background_gradient_end} 100%)`;
+      document.querySelectorAll('.industrial-gradient').forEach(el => {
+        el.style.background = bgGradient;
+      });
+      
+      document.getElementById('main-title').textContent = config.main_title || defaultConfig.main_title;
+      document.getElementById('subtitle').textContent = config.subtitle || defaultConfig.subtitle;
+      document.getElementById('tagline').textContent = config.tagline || defaultConfig.tagline;
+      document.getElementById('cta-text').textContent = config.cta_text || defaultConfig.cta_text;
+      
+      const footerEl = document.getElementById('footer-text');
+      const footerText = config.footer_text || defaultConfig.footer_text;
+      footerEl.innerHTML = footerText.replace('CircularOS.eu', '<a href="https://circularos.eu" target="_blank" rel="noopener noreferrer" class="underline hover:text-white transition-colors">CircularOS.eu</a>');
+    }
+
+    function mapToCapabilities(config) {
+      return {
+        recolorables: [
+          {
+            get: () => config.background_gradient_start || defaultConfig.background_gradient_start,
+            set: (value) => {
+              config.background_gradient_start = value;
+              if (window.elementSdk) window.elementSdk.setConfig({ background_gradient_start: value });
+            }
+          },
+          {
+            get: () => config.background_gradient_middle || defaultConfig.background_gradient_middle,
+            set: (value) => {
+              config.background_gradient_middle = value;
+              if (window.elementSdk) window.elementSdk.setConfig({ background_gradient_middle: value });
+            }
+          },
+          {
+            get: () => config.background_gradient_end || defaultConfig.background_gradient_end,
+            set: (value) => {
+              config.background_gradient_end = value;
+              if (window.elementSdk) window.elementSdk.setConfig({ background_gradient_end: value });
+            }
+          }
+        ],
+        borderables: [],
+        fontEditable: undefined,
+        fontSizeable: undefined
+      };
+    }
+
+    function mapToEditPanelValues(config) {
+      return new Map([
+        ["main_title", config.main_title || defaultConfig.main_title],
+        ["subtitle", config.subtitle || defaultConfig.subtitle],
+        ["tagline", config.tagline || defaultConfig.tagline],
+        ["cta_text", config.cta_text || defaultConfig.cta_text],
+        ["footer_text", config.footer_text || defaultConfig.footer_text]
+      ]);
+    }
+
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities,
+        mapToEditPanelValues
+      });
+    }
+
+    // Load Tally script
+    const tallyScript = document.createElement('script');
+    tallyScript.src = 'https://tally.so/widgets/embed.js';
+    tallyScript.async = true;
+    document.head.appendChild(tallyScript);
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9ae5cf2c9705018c',t:'MTc2NTgwMDMyNy4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
